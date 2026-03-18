@@ -1,0 +1,152 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* BODY */
+body {
+    background: linear-gradient(135deg, #1e1e2f, #2a2a40);
+    color: #fff;
+    min-height: 100vh;
+}
+
+/* HEADER */
+header {
+    background: #111827;
+    padding: 15px 0;
+}
+
+.header-container {
+    max-width: 1100px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+    color: #4f9cff !important;
+    text-decoration: none;
+}
+
+/* NAV */
+header nav a {
+    color: #ccc !important;
+    margin: 0 10px;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+header nav a:hover {
+    color: #fff !important;
+}
+
+/* USER BUTTONS */
+.user-menu .btn {
+    border-radius: 6px !important;
+    padding: 6px 14px !important;
+}
+
+/* MAIN CARD */
+main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 40px;
+}
+
+.card {
+    background: #ffffff !important;
+    color: #333 !important;
+    width: 100%;
+    max-width: 650px;
+    padding: 30px;
+    border-radius: 12px !important;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+/* TITLE */
+.card h1 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+/* FORM */
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    font-weight: 600;
+    margin-bottom: 5px;
+    display: block;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+/* SMALL TEXT */
+.form-group small {
+    display: block;
+    margin-top: 5px;
+    font-size: 13px;
+    color: #555;
+}
+
+/* CHECKBOX */
+.form-check {
+    margin: 15px 0;
+}
+
+/* ERROR */
+#errorMsg {
+    background: #ffdddd;
+    color: #d8000c;
+    padding: 10px;
+    border-radius: 6px;
+    margin-top: 10px;
+}
+
+/* QR SECTION */
+#qrSection {
+    display: none;
+    margin-top: 20px;
+    text-align: center;
+}
+
+#qrSection.show {
+    display: block;
+}
+
+#qrCode {
+    width: 200px;
+    margin-top: 10px;
+}
+
+/* BUTTON */
+.btn-success {
+    width: 100% !important;
+    padding: 12px !important;
+    font-size: 16px !important;
+    border-radius: 8px !important;
+    margin-top: 10px;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    margin-top: 40px;
+    padding: 15px;
+    background: #111827;
+    color: #ccc;
+}
