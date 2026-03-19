@@ -1,0 +1,21 @@
+ALTER TABLE users ADD COLUMN role ENUM('admin', 'user') DEFAULT 'user';
+
+CREATE TABLE IF NOT EXISTS routes(
+id INT AUTO_INCREMENT PRIMARY KEY,
+source VARCHAR(50) NOT NULL,
+destination VARCHAR(50) NOT NULL,
+fare INT NOT NULL,
+created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS buses(
+id INT AUTO_INCREMENT PRIMARY KEY,
+bus_number VARCHAR(50) NOT NULL,
+capacity INT NOT NULL,
+route_id INT,
+created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+FOREIGN KEY (route_id) REFERENCES routes(id) ON DELETE SET NULL
+);
+
+-- Give the first user admin rights if any exist
+UPDATE users SET role='admin' ORDER BY id ASC LIMIT 1;

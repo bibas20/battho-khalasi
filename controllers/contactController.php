@@ -1,5 +1,4 @@
 <?php
-
 include "../config/db.php";
 include "../models/Contact.php";
 
@@ -18,5 +17,4 @@ $contactModel->save($fname,$lname,$email,$phone,$msg);
 header("Location: ../index.php");
 
 }
-
 ?>

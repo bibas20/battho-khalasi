@@ -2,7 +2,11 @@
 session_start();
 
 if(isset($_SESSION['user'])){
-    header("Location: profile.php");
+    if(isset($_SESSION['role']) && $_SESSION['role'] === 'admin'){
+        header("Location: admin/index.php");
+    } else {
+        header("Location: index.php");
+    }
     exit();
 }
 ?>
@@ -23,6 +27,7 @@ if(isset($_SESSION['user'])){
 <button type="submit" name="login">Login</button>
 </form>
 <p>Don't have an account? <a href="register.php">Register here</a></p>
+<p style="margin-top:15px; font-size: 0.9em;"><a href="admin_login.php" style="color: #888;">Admin Login</a></p>
 </div>
 </body>
 </html>

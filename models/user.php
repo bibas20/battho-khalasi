@@ -45,6 +45,32 @@ return false;
 
 }
 
+public function getAllUsers() {
+    $sql="SELECT id, username, email, role, created_at FROM users ORDER BY id DESC";
+    $result=$this->conn->query($sql);
+    $users = [];
+    if($result->num_rows>0){
+        while($row = $result->fetch_assoc()){
+            $users[] = $row;
+        }
+    }
+    return $users;
+}
+
+public function deleteUser($id) {
+    $sql="DELETE FROM users WHERE id=?";
+    $stmt=$this->conn->prepare($sql);
+    $stmt->bind_param("i", $id);
+    return $stmt->execute();
+}
+
+public function updateUserRole($id, $role) {
+    $sql="UPDATE users SET role=? WHERE id=?";
+    $stmt=$this->conn->prepare($sql);
+    $stmt->bind_param("si", $role, $id);
+    return $stmt->execute();
+}
+
 }
 
 ?>

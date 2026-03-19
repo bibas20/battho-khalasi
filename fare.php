@@ -7,7 +7,37 @@ if(!isset($_SESSION['user'])){
     exit();
 }
 
+// Include database connection and Route model to fetch routes
+include "config/db.php";
+include "models/Route.php";
+
+// Fetch all available routes from the database
+$routeModel = new Route($conn);
+$allRoutes = $routeModel->getAllRoutes();
+
+// Store the logged-in username to use in the form later
 $username = $_SESSION['user'];
+
+// We need to extract unique pickup locations and unique destinations to show in the dropdowns.
+// We also create a single list (array) of all route prices so the JavaScript can calculate the fare.
+$sources = [];
+$destinations = [];
+$faresData = [];
+
+foreach($allRoutes as $route) {
+    // Add the source to our list if it's not already there
+    if(!in_array($route['source'], $sources)) {
+        $sources[] = $route['source'];
+    }
+    
+    // Add the destination to our list if it's not already there
+    if(!in_array($route['destination'], $destinations)) {
+        $destinations[] = $route['destination'];
+    }
+    
+    // Create a dictionary key like "Chabahil-Kalanki" with its fare amount
+    $faresData[$route['source'] . '-' . $route['destination']] = intval($route['fare']);
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -45,10 +75,9 @@ $username = $_SESSION['user'];
 <label>Pickup Location</label>
 <select name="source" id="source" required onchange="calculateFare()">
 <option value="">-- Select Pickup --</option>
-<option value="Chabahil">Chabahil</option>
-<option value="Ekantakuna">Ekantakuna</option>
-<option value="Kalanki">Kalanki</option>
-<option value="Chakrapath">Chakrapath</option>
+<?php foreach($sources as $src): ?>
+<option value="<?php echo htmlspecialchars($src); ?>"><?php echo htmlspecialchars($src); ?></option>
+<?php endforeach; ?>
 </select>
 </div>
 
@@ -57,10 +86,9 @@ $username = $_SESSION['user'];
 <label>Destination</label>
 <select name="destination" id="destination" required onchange="calculateFare()">
 <option value="">-- Select Destination --</option>
-<option value="Chabahil">Chabahil</option>
-<option value="Kalanki">Kalanki</option>
-<option value="Ekantakuna">Ekantakuna</option>
-<option value="Chakrapath">Chakrapath</option>
+<?php foreach($destinations as $dest): ?>
+<option value="<?php echo htmlspecialchars($dest); ?>"><?php echo htmlspecialchars($dest); ?></option>
+<?php endforeach; ?>
 </select>
 </div>
 
@@ -109,21 +137,8 @@ $username = $_SESSION['user'];
 </html>
 
 <script>
-// Fare table for different routes
-const fares = {
-  "Chabahil-Ekantakuna": 20,
-  "Chabahil-Kalanki": 50,
-  "Chabahil-Chakrapath": 40,
-  "Ekantakuna-Chabahil": 20,
-  "Ekantakuna-Kalanki": 40,
-  "Ekantakuna-Chakrapath": 35,
-  "Kalanki-Chabahil": 50,
-  "Kalanki-Ekantakuna": 40,
-  "Kalanki-Chakrapath": 30,
-  "Chakrapath-Chabahil": 40,
-  "Chakrapath-Ekantakuna": 35,
-  "Chakrapath-Kalanki": 30
-};
+// Fare table for different routes loaded dynamically
+const fares = <?php echo json_encode($faresData); ?>;
 
 function calculateFare() {
   const source = document.getElementById("source").value;
