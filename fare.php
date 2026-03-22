@@ -116,15 +116,8 @@ foreach($allRoutes as $route) {
 
 <div id="errorMsg"></div>
 
-<!-- QR Code Section -->
-<div id="qrSection">
-<h3>📱 Scan to Pay</h3>
-<img id="qrCode" src="" alt="Payment QR Code">
-<p>Scan this QR code to complete payment</p>
-</div>
-
 <!-- Submit Button -->
-<button type="submit" name="save_fare" class="btn btn-success">✓ Save Fare</button>
+<button type="submit" name="save_fare" class="btn btn-success">✓ Proceed to Payment</button>
 
 </form>
 </div>
@@ -149,7 +142,6 @@ function calculateFare() {
   
   // Clear error
   errorMsg.innerHTML = "";
-  qrSection.classList.remove("show");
   
   // Check if same location
   if(source && destination && source === destination) {
@@ -174,12 +166,6 @@ function calculateFare() {
     document.getElementById("baseFare").innerHTML = baseFare;
     document.getElementById("discountedFare").innerHTML = finalFare;
     document.getElementById("fare").value = finalFare;
-    
-    // Generate QR Code
-    if(finalFare > 0) {
-      generateQRCode(source, destination, finalFare, isStudent);
-      qrSection.classList.add("show");
-    }
   }
 }
 

@@ -36,67 +36,69 @@ session_start();
     <section class="first-section">
         <div class="container">
             <div id="introductory-section">
-                    <h2 style="margin-bottom: 30px; margin-left: 30px; font-size: 35px;">काठमाडौंमा स्वागत छ!</h2>
-                    <p style="margin-bottom: 30px; width: 50%; margin-left: 30px; font-size: 20px; color: rgba(0, 0, 0, 0.8);">
-                        <strong>बाठो खलासी</strong> नेपालको पहिलो वास्तविक समय यातायात प्रणाली हो जसले आजकल काठमाडौं उपत्यकामा विद्यमान सार्वजनिक यातायातको समस्याहरूलाई नवीकरण र रोकथाम गर्न मद्दत गर्दछ। <br>
+                <div class="hero-content">
+                    <h2>काठमाडौंमा स्वागत छ!</h2>
+                    <p>
+                        <strong>बाठो खलासी</strong> नेपालको पहिलो वास्तविक समय यातायात प्रणाली हो जसले आजकल काठमाडौं उपत्यकामा विद्यमान सार्वजनिक यातायातको समस्याहरूलाई नवीकरण र रोकथाम गर्न मद्दत गर्दछ। <br><br>
                         यसले टिकट बुकिङ कुनै पनि शुल्क बिना पारदर्शी मूल्यमा यात्रुहरूका लागि पहुँचयोग्य हुने सुनिश्चित गर्दछ। यात्रुहरूले अपरेटरहरूको सूचीबाट बस सिट उपलब्धताको सबैभन्दा सटीक वास्तविक समय डाटा प्राप्त गर्न सक्छन्।
-</p>
+                    </p>
+                    <button id="routing-bottom" onclick="window.location.href='route.php'">हाम्रा रुटहरू हेर्नुहोस् <i class="fa-solid fa-arrow-right"></i></button>
                 </div>
+            </div>
             </div>
         
     </section>
     <section class="second-section">
         <div class="container">
-            <h3 style="text-align: center;font-size:35px; color:rgba(44, 62, 80, 0.8) ; margin-bottom: 20px;">हाम्रा विशेषताहरू</h3>
+            <h3 class="section-title">हाम्रा विशेषताहरू</h3>
             <div class="characterstics-div">
                 <div class="div-members">
-                   <h2 style="margin-bottom: 10px;">जीपीएस ट्र्याकिङ</h2>
+                   <div class="feature-icon"><i class="fa-solid fa-location-crosshairs"></i></div>
+                   <h2>जीपीएस ट्र्याकिङ</h2>
                    <p>यो प्रणालीले सार्वजनिक सवारी साधनहरूमा जडान गरिएका GPS यन्त्रहरू प्रयोग गरी वास्तविक समयमा तिनीहरूको गति, स्थान र दिशा ट्र्याक गर्दछ</p>
                 </div>
                 <div class="div-members">
-                    <h2 style="margin-bottom: 10px;">अनुकूलित तरिका</h2>
-                    <p>
-                        यस प्रणालीले वास्तविक-समय डाटामा आधारित सार्वजनिक बसहरूको यात्रुहरूको लागि डाटा अप्टिमाइज गर्न उन्नत एल्गोरिथ्म प्रयोग गर्दछ जसले बसको हालको स्थिति जान्न मद्दत गर्दछ।</p>
+                    <div class="feature-icon"><i class="fa-solid fa-route"></i></div>
+                    <h2>अनुकूलित तरिका</h2>
+                    <p>यस प्रणालीले वास्तविक-समय डाटामा आधारित सार्वजनिक बसहरूको यात्रुहरूको लागि डाटा अप्टिमाइज गर्न उन्नत एल्गोरिथ्म प्रयोग गर्दछ जसले बसको हालको स्थिति जान्न मद्दत गर्दछ।</p>
                 </div>
                 <div class="div-members">
-                    <h2 style="margin-bottom: 10px;">भाडा संकलन</h2>
-                    <p>    
-                यो   प्रणालीले स्मार्ट अनलाइन लेनदेन जस्तै QR कोड, स्मार्ट बस कार्ड स्वचालित रूपमा सार्वजनिक बसहरूको लागि प्रवेश गन्तव्यमा आधारित भाडा सङ्कलन प्रयोग गर्दछ।</p>
+                    <div class="feature-icon"><i class="fa-solid fa-qrcode"></i></div>
+                    <h2>भाडा संकलन</h2>
+                    <p>यो प्रणालीले स्मार्ट अनलाइन लेनदेन जस्तै QR कोड, स्मार्ट बस कार्ड स्वचालित रूपमा सार्वजनिक बसहरूको लागि प्रवेश गन्तव्यमा आधारित भाडा सङ्कलन प्रयोग गर्दछ।</p>
                 </div>
             </div>
         </div>
     </section>
     <section id="contact" style="margin-top:20px;">
-        <h1 style="text-align: center;font-size: 40px; margin-bottom: 15px;">सम्पर्क गर्नुहोस</h1>
+        <h2 class="section-title">सम्पर्क गर्नुहोस</h2>
         <div class="container">
             <form id="contact-grid">
-                  <div>
-                      <label for="first_name" style="margin-left: 50px; margin-top: 30px;">पहिलो नाम</label>
-                      <input type="text" id="first_name" style="margin-left: 50px;">
+                  <div class="input-group">
+                      <label for="first_name">पहिलो नाम</label>
+                      <input type="text" id="first_name" placeholder="John">
                   </div>
-                  <div>
-                  <label for="last_name"style="margin-left: 50px; margin-top:30px">थर</label>
-                      <input type="text" id="last_name" style="margin-left: 50px;">
+                  <div class="input-group">
+                      <label for="last_name">थर</label>
+                      <input type="text" id="last_name" placeholder="Doe">
                   </div>
-                  <div>
-                      <label for="email_address" style="margin-left: 50px;">
-                        इ - मेल ठेगाना</label>
-                      <input type="text" id="email_address" style="margin-left: 50px;">
+                  <div class="input-group full-width">
+                      <label for="email_address">इ - मेल ठेगाना</label>
+                      <input type="email" id="email_address" placeholder="john.doe@example.com">
                   </div>
-                  <div>
-                      <label for="phone_number" style="margin-left: 50px;">फोन नम्बर</label>
-                      <input type="text" id="phone_number" style="margin-left: 50px;">
+                  <div class="input-group full-width">
+                      <label for="phone_number">फोन नम्बर</label>
+                      <input type="text" id="phone_number" placeholder="98XXXXXXXX">
+                  </div>
+                  <div class="input-group full-width">
+                      <label for="msg">सन्देश</label>
+                      <textarea id="msg" rows="4" placeholder="तपाईंको सन्देश यहाँ लेख्नुहोस्..."></textarea>
                   </div>
                   <div class="full-width">
-                      <label for="msg" style="margin-left: 50px;">सन्देश</label>
-                      <textarea id="msg" rows="4" style="margin-left:50px"></textarea>
-                  </div>
-                  <div class="full-width">
-                    <input id="submit" type="submit" value="पेश गर्नुहोस् " >
+                    <button id="submit" type="button">पेश गर्नुहोस् <i class="fa-solid fa-paper-plane"></i></button>
                   </div> 
-           </form>  
-          </div>
-       </div>
+            </form>  
+        </div>
     </section>
     <section id="fourth-section">
         <div class="container">

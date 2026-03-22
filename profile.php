@@ -1,10 +1,23 @@
 <?php
 session_start();
+require_once "config/db.php";
+require_once "models/User.php";
 
-if(!isset($_SESSION['user'])){
+if (!isset($_SESSION['user'])) {
     header("Location: login.php");
     exit();
 }
+
+$userModel = new User($conn);
+$currentUser = $_SESSION['user'];
+$userData = $userModel->getUserByUsername($currentUser);
+
+if (!$userData) {
+    session_destroy();
+    header("Location: login.php");
+    exit();
+}
+
 ?>
 
 <!DOCTYPE html>
@@ -13,9 +26,7 @@ if(!isset($_SESSION['user'])){
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>My Profile</title>
-
 <link rel="stylesheet" href="assets/css/myprofile.css">
-
 </head>
 <body>
 
@@ -23,13 +34,11 @@ if(!isset($_SESSION['user'])){
 <header>
   <div class="header-container">
     <a href="index.php" class="logo">बाठो खलासी</a>
-
     <nav>
       <a href="index.php">Home</a>
       <a href="fare.php">Fare</a>
       <a href="route.php">Routes</a>
     </nav>
-
     <div class="user-menu">
       <a href="profile.php" class="btn btn-primary">Profile</a>
       <a href="logout.php" class="btn btn-danger">Logout</a>
@@ -39,7 +48,6 @@ if(!isset($_SESSION['user'])){
 
 <!-- ================= PROFILE SECTION ================= -->
 <main class="profile-wrapper">
-
   <div class="profile-card">
 
     <!-- Avatar -->
@@ -48,30 +56,25 @@ if(!isset($_SESSION['user'])){
     </div>
 
     <!-- User Info -->
-    <h2><?php echo $_SESSION['user']; ?></h2>
+    <h2><?php echo htmlspecialchars($userData['username']); ?></h2>
     <p class="subtitle">Welcome back 👋</p>
 
     <!-- Info Grid -->
     <div class="profile-details">
       <div class="detail-box">
         <span>Username</span>
-        <strong><?php echo $_SESSION['user']; ?></strong>
+        <strong id="username-display" style="display: block; margin-top: 5px; font-size: 16px; color: #2d3748;"><?php echo htmlspecialchars($userData['username']); ?></strong>
       </div>
 
       <div class="detail-box">
         <span>Status</span>
-        <strong>Active User</strong>
+        <strong style="display: block; margin-top: 5px;">Active User</strong>
       </div>
     </div>
 
-    <!-- Actions -->
-    <div class="profile-actions">
-      <a href="#" class="btn btn-primary">Edit Profile</a>
-      <a href="logout.php" class="btn btn-danger">Logout</a>
-    </div>
+
 
   </div>
-
 </main>
 
 <!-- ================= FOOTER ================= -->
@@ -80,4 +83,4 @@ if(!isset($_SESSION['user'])){
 </footer>
 
 </body>
-</html>
+</html>z

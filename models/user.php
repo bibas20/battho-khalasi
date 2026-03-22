@@ -57,6 +57,32 @@ public function getAllUsers() {
     return $users;
 }
 
+public function getUserByUsername($username) {
+    $sql="SELECT id, username, email, role, created_at FROM users WHERE username=?";
+    $stmt=$this->conn->prepare($sql);
+    $stmt->bind_param("s", $username);
+    $stmt->execute();
+    $result=$stmt->get_result();
+    if($result->num_rows>0){
+        return $result->fetch_assoc();
+    }
+    return false;
+}
+
+public function updateUser($currentUsername, $newUsername, $email, $password) {
+    if (!empty($password)) {
+        $password = password_hash($password, PASSWORD_DEFAULT);
+        $sql = "UPDATE users SET username=?, email=?, password=? WHERE username=?";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("ssss", $newUsername, $email, $password, $currentUsername);
+    } else {
+        $sql = "UPDATE users SET username=?, email=? WHERE username=?";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("sss", $newUsername, $email, $currentUsername);
+    }
+    return $stmt->execute();
+}
+
 public function deleteUser($id) {
     $sql="DELETE FROM users WHERE id=?";
     $stmt=$this->conn->prepare($sql);
