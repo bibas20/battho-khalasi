@@ -8,7 +8,7 @@
 </head>
 <body>
 <div class="register-form">
-<h2>Register</h2>
+<h2> Enter your Detail to Register Here  </h2>
 <form method="POST" action="controllers/authController.php">
 <input type="text" name="username" placeholder="Username" required>
 <input type="email" name="email" placeholder="Email" required>
