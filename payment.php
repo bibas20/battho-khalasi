@@ -87,30 +87,38 @@ $qrCodeUrl = "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=" . 
             </div>
         </div>
 
-        <form action="process_payment.php" method="POST">
+        <form id="payment-form" action="esewa_payment.php" method="POST">
             <input type="hidden" name="fare_id" value="<?php echo $fare_id; ?>">
             
             <div class="mb-3">
                 <label class="form-label">Select Payment Method</label>
                 <select name="payment_method" class="form-select" required>
+                    <option value="esewa" selected>eSewa</option>
                     <option value="card">Credit / Debit Card</option>
-                    <option value="qr">QR Scan (eSewa/Khalti)</option>
+                    <option value="qr">QR Scan (Manual)</option>
                 </select>
             </div>
             
+            <div id="esewa-details" class="text-center my-3 p-3 bg-light rounded border border-success">
+                <div class="mb-2">
+                    <span class="badge bg-success fs-6 px-3 py-2">eSewa ePay Gateway</span>
+                </div>
+                <p class="text-muted small mb-0">You will be redirected securely to eSewa to complete your payment using API v2.</p>
+            </div>
+
             <div id="card-details">
                 <div class="mb-3">
                     <label class="form-label">Card Number</label>
-                    <input type="text" class="form-control" id="card_number" name="card_number" placeholder="1234 5678 9101 1121" required pattern="^[\d\s]{19}$" title="Enter a valid 16-digit card number" maxlength="19">
+                    <input type="text" class="form-control" id="card_number" name="card_number" placeholder="1234 5678 9101 1121" pattern="^[\d\s]{19}$" title="Enter a valid 16-digit card number" maxlength="19">
                 </div>
                 <div class="row mb-3">
                     <div class="col-6">
                         <label class="form-label">Expiry (MM/YY)</label>
-                        <input type="text" class="form-control" name="expiry" placeholder="MM/YY" required pattern="^(0[1-9]|1[0-2])\/\d{2}$" title="Format: MM/YY (e.g., 12/26)" maxlength="5">
+                        <input type="text" class="form-control" name="expiry" placeholder="MM/YY" pattern="^(0[1-9]|1[0-2])\/\d{2}$" title="Format: MM/YY (e.g., 12/26)" maxlength="5">
                     </div>
                     <div class="col-6">
                         <label class="form-label">CVV</label>
-                        <input type="password" class="form-control" name="cvv" placeholder="123" required pattern="^\d{3,4}$" title="Enter a valid 3 or 4 digit CVV" maxlength="4">
+                        <input type="password" class="form-control" name="cvv" placeholder="123" pattern="^\d{3,4}$" title="Enter a valid 3 or 4 digit CVV" maxlength="4">
                     </div>
                 </div>
             </div>
@@ -126,38 +134,51 @@ $qrCodeUrl = "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=" . 
                 </div>
             </div>
 
-            <button type="submit" id="pay-btn" name="pay_now" class="btn btn-primary w-100 py-2 mt-3">Pay रु. <?php echo htmlspecialchars($fareData['fare']); ?></button>
+            <button type="submit" id="pay-btn" name="pay_now" class="btn btn-success w-100 py-2 mt-3">Proceed to eSewa Portal</button>
             <a href="index.php" class="btn btn-link w-100 text-decoration-none mt-2 text-danger">Cancel Payment</a>
         </form>
     </div>
 
     <script>
+        const paymentForm = document.getElementById('payment-form');
         const paymentSelect = document.querySelector('select[name="payment_method"]');
+        const esewaDetails = document.getElementById('esewa-details');
         const cardDetails = document.getElementById('card-details');
         const qrDetails = document.getElementById('qr-details');
         const payBtn = document.getElementById('pay-btn');
         const qrConfirm = document.getElementById('qr_confirm');
 
         function togglePaymentMethod() {
-            if(paymentSelect.value === 'card') {
-                cardDetails.style.display = 'block';
-                qrDetails.style.display = 'none';
-                
-                // Enable card inputs require
-                cardDetails.querySelectorAll('input').forEach(i => i.required = true);
-                qrConfirm.required = false;
-                
-                payBtn.innerText = "Pay रु. <?php echo htmlspecialchars($fareData['fare']); ?>";
+            const method = paymentSelect.value;
+            
+            // Hide all detail blocks first
+            esewaDetails.style.display = 'none';
+            cardDetails.style.display = 'none';
+            qrDetails.style.display = 'none';
+
+            // Disable required on conditional fields
+            cardDetails.querySelectorAll('input').forEach(i => i.required = false);
+            qrConfirm.required = false;
+
+            if (method === 'esewa') {
+                paymentForm.action = 'esewa_payment.php';
+                esewaDetails.style.display = 'block';
+                payBtn.innerText = "Proceed to eSewa Portal";
+                payBtn.className = "btn btn-success w-100 py-2 mt-3";
                 payBtn.disabled = false;
-            } else {
-                cardDetails.style.display = 'none';
+            } else if (method === 'card') {
+                paymentForm.action = 'process_payment.php';
+                cardDetails.style.display = 'block';
+                cardDetails.querySelectorAll('input').forEach(i => i.required = true);
+                payBtn.innerText = "Pay रु. <?php echo htmlspecialchars($fareData['fare']); ?>";
+                payBtn.className = "btn btn-primary w-100 py-2 mt-3";
+                payBtn.disabled = false;
+            } else if (method === 'qr') {
+                paymentForm.action = 'process_payment.php';
                 qrDetails.style.display = 'block';
-                
-                // Disable card inputs require
-                cardDetails.querySelectorAll('input').forEach(i => i.required = false);
                 qrConfirm.required = true;
-                
                 payBtn.innerText = "Confirm QR Payment";
+                payBtn.className = "btn btn-primary w-100 py-2 mt-3";
             }
         }
 

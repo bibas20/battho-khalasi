@@ -45,5 +45,7 @@ source VARCHAR(50),
 destination VARCHAR(50),
 fare INT,
 is_student BOOLEAN,
+payment_status ENUM('pending', 'completed') DEFAULT 'pending',
+transaction_ref VARCHAR(100) DEFAULT NULL,
 created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
