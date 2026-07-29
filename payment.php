@@ -95,16 +95,16 @@ $qrCodeUrl = "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=" . 
                 <select name="payment_method" class="form-select" required>
                     <option value="esewa" selected>eSewa</option>
                     <option value="card">Credit / Debit Card</option>
-                    <option value="qr">QR Scan (Manual)</option>
+                    <!-- <option value="qr">QR Scan (Manual)</option> -->
                 </select>
             </div>
             
-            <div id="esewa-details" class="text-center my-3 p-3 bg-light rounded border border-success">
+            <!-- <div id="esewa-details" class="text-center my-3 p-3 bg-light rounded border border-success">
                 <div class="mb-2">
                     <span class="badge bg-success fs-6 px-3 py-2">eSewa ePay Gateway</span>
                 </div>
                 <p class="text-muted small mb-0">You will be redirected securely to eSewa to complete your payment using API v2.</p>
-            </div>
+            </div> -->
 
             <div id="card-details">
                 <div class="mb-3">

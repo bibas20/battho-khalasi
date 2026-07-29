@@ -52,6 +52,30 @@ if(isset($_GET['delete_route'])){
     exit();
 }
 
+// -------- ROUTE STOPS --------
+if(isset($_POST['add_stop'])){
+    $route_id = intval($_POST['route_id']);
+    $stop_name = trim($_POST['stop_name']);
+    $stop_order = intval($_POST['stop_order']);
+    $lat = !empty($_POST['latitude']) ? floatval($_POST['latitude']) : null;
+    $lng = !empty($_POST['longitude']) ? floatval($_POST['longitude']) : null;
+    $fare_from_start = intval($_POST['fare_from_start']);
+
+    if($route_id > 0 && !empty($stop_name) && $stop_order > 0){
+        $routeModel->addStop($route_id, $stop_name, $stop_order, $lat, $lng, $fare_from_start);
+    }
+    header("Location: ../admin/routes.php");
+    exit();
+}
+
+if(isset($_GET['delete_stop'])){
+    $id = intval($_GET['delete_stop']);
+    $routeModel->deleteStop($id);
+    header("Location: ../admin/routes.php");
+    exit();
+}
+
+
 // -------- BUSES --------
 if(isset($_POST['add_bus'])){
     $bus_number = trim($_POST['bus_number']);
